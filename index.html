@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trivia Rush — answer out loud</title>
+<meta name="description" content="A spoken quiz: a Pollinations realtime voice model hosts, asks, judges and keeps score while you answer out loud. You spend from your own pollen balance.">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.41/dist/connect.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span> Trivia Rush</div>
+  <polli-connect budget="1" expiry="1" models="realtime" hide-buy-pollen></polli-connect>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Five questions.<br><em>Answer out loud.</em></h1>
+    <p>A Pollinations realtime voice model hosts the quiz, hears your answer, judges it and asks the next one. Signed-in players spend from their own pollen balance — the default models run on quest credit.</p>
+  </section>
+
+  <section class="stage">
+    <div class="scorebar">
+      <div class="stat"><span id="s-score">0</span><label>correct</label></div>
+      <div class="stat"><span id="s-round">0</span><label>of 5 questions</label></div>
+      <div class="stat"><span id="s-acc">–</span><label>accuracy</label></div>
+      <button id="start" class="primary" disabled>Start game</button>
+      <button id="stop" class="ghost" disabled>Stop</button>
+    </div>
+
+    <p id="status" class="status">Sign in with Pollinations to play.</p>
+
+    <div id="log" class="log" aria-live="polite"></div>
+
+    <div id="final" class="final" hidden>
+      <h2 id="final-title">Game over</h2>
+      <p id="final-line"></p>
+      <button id="again" class="primary">Play again</button>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li>Sign in with Pollinations (top right). The widget hands the page a scoped key; you never paste one, and you can revoke it any time.</li>
+      <li>Press <b>Start game</b> and allow the microphone. A realtime voice model speaks a question through one WebSocket.</li>
+      <li>Answer out loud. The host says <b>Correct!</b> or <b>Wrong.</b>, tells you the answer, and asks the next question. Five questions, then the scoreboard.</li>
+    </ol>
+    <p class="note">Voice in and voice out run over <code>wss://gen.pollinations.ai/v1/realtime</code> through <code>@pollinations/sdk</code>.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="https://pollinations.ai/?ref=badge">
+    <img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" alt="Made with pollinations.ai">
+  </a>
+  <span>Built for the <a href="https://github.com/pollinations/pollinations/issues/22483">#22483 quest</a> · <a href="https://pollinations.ai/?ref=trivia-rush">pollinations.ai</a></span>
+</footer>
+
+<!-- The model's voice plays through this element, which browsers use as the echo-cancellation reference. -->
+<audio id="speaker" autoplay></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/@pollinations/sdk@5.1.0-alpha.51/dist/index.browser.min.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
